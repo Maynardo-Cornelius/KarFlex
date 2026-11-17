@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.labMTS.karflex.R
 import com.labMTS.karflex.database.DatabaseHelper
+import com.labMTS.karflex.util.SessionManager
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -85,8 +86,7 @@ class VehicleDetailActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val prefs = getSharedPreferences("KarFlexPrefs", MODE_PRIVATE)
-            val userId = prefs.getInt("userId", -1)
+            val userId = SessionManager.getUserId(this)
             if(userId == -1){
                 Toast.makeText(this, "Please log in again", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener

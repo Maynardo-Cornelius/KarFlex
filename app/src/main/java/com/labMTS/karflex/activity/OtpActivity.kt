@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.labMTS.karflex.R
-import androidx.core.content.edit
+import com.labMTS.karflex.util.SessionManager
 
 class OtpActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,8 +37,7 @@ class OtpActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val prefs = getSharedPreferences("KarFlexPrefs", MODE_PRIVATE)
-            prefs.edit { putInt("userId", userId) }
+            SessionManager.saveUserId(this, userId)
 
             val intent = Intent(this, HomeActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

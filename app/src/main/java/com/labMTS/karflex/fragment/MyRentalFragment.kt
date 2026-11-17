@@ -17,6 +17,7 @@ import com.labMTS.karflex.R
 import com.labMTS.karflex.adapter.RentalAdapter
 import com.labMTS.karflex.database.DatabaseHelper
 import com.labMTS.karflex.database.Rentals
+import com.labMTS.karflex.util.SessionManager
 
 class MyRentalFragment : Fragment() {
 
@@ -49,7 +50,7 @@ class MyRentalFragment : Fragment() {
     private fun loadRentals() {
         db.updateExpiredRentals()
 
-        val userId = requireContext().getSharedPreferences("KarflexPrefs", android.content.Context.MODE_PRIVATE).getInt("userId", -1)
+        val userId = SessionManager.getUserId(requireContext())
         val rentals = db.getActiveRentals(userId)
 
         tvEmpty.visibility = if (rentals.isEmpty()) View.VISIBLE else View.GONE
