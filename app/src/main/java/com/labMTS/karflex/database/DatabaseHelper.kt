@@ -245,23 +245,31 @@ class DatabaseHelper(context: Context) :
         return list
     }
 
-    fun getRentalHistory(userId: Int): List<Rentals> {
+    fun getRentalHistory(userId: Int, search: String = ""): List<RentalHistoryItem> {
         val db = readableDatabase
-        val list = ArrayList<Rentals>()
+        val list = ArrayList<RentalHistoryItem>()
         val cursor = db.rawQuery(
-            "SELECT * FROM Rentals WHERE userId = ? ORDER BY rentalId DESC",
-            arrayOf(userId.toString())
+            """
+            SELECT r.rentalId, r.duration, r.startDate, r.status,
+                   v.modelName, v.brand, v.image
+            FROM Rentals r
+            INNER JOIN Vehicle v ON v.vehicleId = r.vehicleId
+            WHERE r.userId = ? AND v.modelName LIKE ?
+            ORDER BY r.rentalId DESC
+            """.trimIndent(),
+            arrayOf(userId.toString(), "%$search%")
         )
         while(cursor.moveToNext()) {
-            val rental = Rentals(
+            val item = RentalHistoryItem(
                 cursor.getInt(cursor.getColumnIndexOrThrow("rentalId")),
-                cursor.getInt(cursor.getColumnIndexOrThrow("vehicleId")),
-                cursor.getInt(cursor.getColumnIndexOrThrow("userId")),
+                cursor.getString(cursor.getColumnIndexOrThrow("modelName")),
+                cursor.getString(cursor.getColumnIndexOrThrow("brand")),
+                cursor.getString(cursor.getColumnIndexOrThrow("image")),
                 cursor.getInt(cursor.getColumnIndexOrThrow("duration")),
                 cursor.getString(cursor.getColumnIndexOrThrow("startDate")),
                 cursor.getString(cursor.getColumnIndexOrThrow("status"))
             )
-            list.add(rental)
+            list.add(item)
         }
         cursor.close()
         db.close()
