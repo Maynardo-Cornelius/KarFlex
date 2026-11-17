@@ -42,5 +42,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation(libs.volley)
     implementation(libs.glide)
-    implementation(libs.play.services.maps)
+    implementation(libs.osmdroid.android)
 }

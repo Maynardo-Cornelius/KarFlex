@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.labMTS.karflex.R
+import com.labMTS.karflex.activity.LocationActivity
 import com.labMTS.karflex.activity.LoginActivity
 import com.labMTS.karflex.activity.RentalHistoryActivity
 import com.labMTS.karflex.database.DatabaseHelper
@@ -34,6 +35,7 @@ class ProfileFragment : Fragment() {
         val tvUsername = view.findViewById<TextView>(R.id.tvUsername)
         val tvPhone = view.findViewById<TextView>(R.id.tvPhone)
         val btnRentalHistory = view.findViewById<Button>(R.id.btnRentalHistory)
+        val btnStoreLocation = view.findViewById<Button>(R.id.btnStoreLocation)
         val btnLogout = view.findViewById<Button>(R.id.btnLogout)
 
         val user = db.getUserById(SessionManager.getUserId(requireContext()))
@@ -47,6 +49,10 @@ class ProfileFragment : Fragment() {
 
         btnRentalHistory.setOnClickListener {
             startActivity(Intent(requireContext(), RentalHistoryActivity::class.java))
+        }
+
+        btnStoreLocation.setOnClickListener {
+            startActivity(Intent(requireContext(), LocationActivity::class.java))
         }
 
         btnLogout.setOnClickListener { logout() }

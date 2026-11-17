@@ -76,6 +76,19 @@
         app:cornerRadius="14dp" />
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnStoreLocation"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/primary_blue"
+        android:text="Store Location"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:cornerRadius="14dp" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogout"
         style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
