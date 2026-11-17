@@ -3,6 +3,7 @@ package com.labMTS.karflex.activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.telephony.SmsManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -16,7 +17,6 @@ import androidx.core.view.WindowInsetsCompat
 import com.labMTS.karflex.R
 import com.labMTS.karflex.database.DatabaseHelper
 import android.Manifest
-import kotlin.jvm.java
 
 class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,19 +50,18 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val otp = (1000..9999).random().toString()
-            // SEMENTARA untuk testing di emulator. Hapus sebelum dikumpulkan!
-            Toast.makeText(this, "OTP: $otp", Toast.LENGTH_LONG).show()
             if(ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
                 Toast.makeText(this, "SMS permission is required to send OTP", Toast.LENGTH_SHORT).show()
                 ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.SEND_SMS), 1)
                 return@setOnClickListener
             }
 
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS)
-                != PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(this, "SMS permission is required to send OTP", Toast.LENGTH_SHORT).show()
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.SEND_SMS), 1)
+            val otp = (1000..9999).random().toString()
+            try {
+                getSystemService(SmsManager::class.java)
+                    .sendTextMessage(user.phoneNumber, null, "Your KarFlex OTP code is $otp", null, null)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Failed to send OTP SMS", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
