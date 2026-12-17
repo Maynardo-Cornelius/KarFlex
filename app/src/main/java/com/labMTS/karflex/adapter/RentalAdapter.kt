@@ -8,10 +8,10 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.labMTS.karflex.R
 import com.labMTS.karflex.database.DatabaseHelper
 import com.labMTS.karflex.database.Rentals
+import com.labMTS.karflex.database.vehicleImageRes
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -53,7 +53,7 @@ class RentalAdapter (
             val total = vehicle.pricePerDay.toLong() * rental.duration
             holder.tvTotalPrice.text = context.getString(R.string.price_format, formatter.format(total))
 
-            Glide.with(context).load(vehicle.image).placeholder(R.drawable.ic_logo).error(R.drawable.ic_logo).into(holder.ivVehicle)
+            holder.ivVehicle.setImageResource(vehicleImageRes(vehicle.image))
         }
 
         holder.btnUpdate.setOnClickListener { onUpdateClick(rental) }

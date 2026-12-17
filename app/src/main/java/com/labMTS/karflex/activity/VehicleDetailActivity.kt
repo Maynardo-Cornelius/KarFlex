@@ -13,9 +13,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.bumptech.glide.Glide
 import com.labMTS.karflex.R
 import com.labMTS.karflex.database.DatabaseHelper
+import com.labMTS.karflex.database.vehicleImageRes
 import com.labMTS.karflex.util.SessionManager
 import java.text.NumberFormat
 import java.util.Locale
@@ -57,7 +57,7 @@ class VehicleDetailActivity : AppCompatActivity() {
         val formatter = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
         tvPrice.text = getString(R.string.price_format, formatter.format(vehicle.pricePerDay))
 
-        Glide.with(this).load(vehicle.image).placeholder(R.drawable.ic_logo).error(R.drawable.ic_logo).into(ivVehicle)
+        ivVehicle.setImageResource(vehicleImageRes(vehicle.image))
 
         db.updateExpiredRentals()
         if(db.isVehicleRented(vehicleId)) {

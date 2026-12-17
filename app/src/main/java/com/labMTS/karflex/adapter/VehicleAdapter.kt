@@ -7,11 +7,11 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.google.android.material.card.MaterialCardView
 import com.labMTS.karflex.R
 import com.labMTS.karflex.database.DatabaseHelper
 import com.labMTS.karflex.database.Vehicle
+import com.labMTS.karflex.database.vehicleImageRes
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -49,11 +49,7 @@ class VehicleAdapter(
         val formatter = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
         holder.tvPrice.text = "Rp ${formatter.format(vehicle.pricePerDay)}"
 
-        Glide.with(context)
-            .load(vehicle.image)
-            .placeholder(R.drawable.ic_logo)
-            .error(R.drawable.ic_logo)
-            .into(holder.ivVehicle)
+        holder.ivVehicle.setImageResource(vehicleImageRes(vehicle.image))
 
         val isRented = DatabaseHelper(context).isVehicleRented(vehicle.vehicleId)
         if (isRented) {

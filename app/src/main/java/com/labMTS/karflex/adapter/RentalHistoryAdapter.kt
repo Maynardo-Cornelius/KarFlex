@@ -7,9 +7,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.labMTS.karflex.R
 import com.labMTS.karflex.database.RentalHistoryItem
+import com.labMTS.karflex.database.vehicleImageRes
 
 class RentalHistoryAdapter(
     private val items: List<RentalHistoryItem>
@@ -45,10 +45,6 @@ class RentalHistoryAdapter(
         val statusColor = if (item.status == "Active") R.color.status_active else R.color.text_gray
         holder.tvStatus.setTextColor(ContextCompat.getColor(context, statusColor))
 
-        Glide.with(context)
-            .load(item.image)
-            .placeholder(R.drawable.ic_logo)
-            .error(R.drawable.ic_logo)
-            .into(holder.ivVehicle)
+        holder.ivVehicle.setImageResource(vehicleImageRes(item.image))
     }
 }

@@ -142,9 +142,14 @@ class DatabaseHelper(context: Context) :
             put("image", vehicle.image)
             put("description", vehicle.description)
         }
-        val result = db.insertWithOnConflict("Vehicle", null, values, SQLiteDatabase.CONFLICT_IGNORE)
+        val updated = db.update("Vehicle", values, "vehicleId = ?", arrayOf(vehicle.vehicleId.toString()))
+        if (updated == 0) {
+            val result = db.insert("Vehicle", null, values)
+            db.close()
+            return result != -1L
+        }
         db.close()
-        return result != -1L
+        return true
     }
 
     fun getAllVehicles(): List<Vehicle> {

@@ -21,7 +21,7 @@ import com.labMTS.karflex.database.Vehicle
 
 class BrowseFragment : Fragment() {
 
-    private val jsonUrl = "https://gist.githubusercontent.com/axelkrnwn/01c506ac60735f553af951e550634b59/raw/08489b2ff76e1356a6df38d09948716628024195/karflex.json"
+    private val jsonUrl = "https://gist.githubusercontent.com/axelkrnwn/01c506ac60735f553af951e550634b59/raw/8fee440d075c30a8232301812e1edec0d8a4d9cb/karflex.json"
     private lateinit var rvVehicles: RecyclerView
     private lateinit var db: DatabaseHelper
 
@@ -61,7 +61,7 @@ class BrowseFragment : Fragment() {
                         brand = obj.getString("brand"),
                         pricePerDay = obj.getInt("price_per_day"),
                         transmission = obj.getString("transmission"),
-                        image = obj.getString("image_url"),
+                        image = obj.getString("image_name"),
                         description = obj.getString("description")
                     )
                     db.insertVehicle(vehicle)
